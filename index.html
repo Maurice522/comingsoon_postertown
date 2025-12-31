@@ -1,24 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Poster Town — Coming Soon</title>
 
-  <!-- Google Font -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #0b0b0f;
-      --card: #111118;
       --text: #eaeaf0;
       --muted: #9a9ab0;
       --accent: #7cffd1;
-      /* metallic neon mint */
       --accent-2: #6f7cff;
-      /* neon blue */
     }
 
     * {
@@ -29,35 +24,50 @@
     }
 
     body {
-      min-height: 100vh;
+      min-height: 100svh;
       background:
-        radial-gradient(circle at top, rgba(124, 255, 209, 0.08), transparent 40%),
-        radial-gradient(circle at bottom, rgba(111, 124, 255, 0.08), transparent 40%),
+        radial-gradient(circle at top, rgba(124,255,209,0.08), transparent 40%),
+        radial-gradient(circle at bottom, rgba(111,124,255,0.08), transparent 40%),
         var(--bg);
       color: var(--text);
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
       overflow: hidden;
     }
 
-    /* subtle metal grain */
     body::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter><rect width="200" height="200" filter="url(%23n)" opacity="0.02"/></svg>');
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4"/></filter><rect width="200" height="200" filter="url(%23n)" opacity="0.02"/></svg>');
       pointer-events: none;
     }
 
+    /* HERO */
     .hero {
       position: relative;
       text-align: center;
       padding: 4rem 2rem;
       max-width: 900px;
       width: 100%;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroReveal 1.2s ease forwards;
     }
 
+    @keyframes heroReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* BRAND */
     .brand {
       font-size: clamp(2.8rem, 7vw, 5.2rem);
       font-weight: 900;
@@ -67,49 +77,67 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       animation: shimmer 6s linear infinite;
+      position: relative;
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    /* metallic light sweep */
+    .brand::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.35),
+        transparent
+      );
+      transform: skewX(-20deg);
+      animation: sweep 2.5s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes sweep {
+      to { left: 160%; }
     }
 
     @keyframes shimmer {
-      0% {
-        background-position: 0% 50%;
-      }
-
-      100% {
-        background-position: 200% 50%;
-      }
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
     }
 
     .subtext {
       margin-top: 1rem;
       font-size: clamp(1rem, 2.5vw, 1.25rem);
       color: var(--muted);
-      letter-spacing: 0.05em;
     }
 
+    /* COMING SOON */
     .coming {
       margin: 3rem auto 1.5rem;
       font-size: clamp(1.8rem, 4vw, 2.6rem);
       font-weight: 800;
-      letter-spacing: 0.25em;
-      display: inline-block;
+      letter-spacing: 0.2em;
       padding: 1rem 2rem;
       border-radius: 999px;
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255,255,255,0.15);
       backdrop-filter: blur(8px);
-      animation: pulse 2.8s ease-in-out infinite;
+      animation: pulseGlow 3s ease-in-out infinite;
     }
 
-    @keyframes pulse {
-
-      0%,
-      100% {
-        box-shadow: 0 0 0 rgba(124, 255, 209, 0.0);
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 rgba(124,255,209,0);
       }
-
       50% {
-        box-shadow: 0 0 25px rgba(124, 255, 209, 0.25);
+        box-shadow:
+          0 0 25px rgba(124,255,209,0.35),
+          0 0 60px rgba(124,255,209,0.15);
       }
     }
 
@@ -117,7 +145,6 @@
       margin-top: 1.2rem;
       font-size: 1.1rem;
       font-weight: 600;
-      color: var(--text);
       opacity: 0.9;
     }
 
@@ -136,179 +163,73 @@
       place-items: center;
       text-decoration: none;
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255,255,255,0.15);
       transition: all 0.3s ease;
     }
 
     .socials a:hover {
-      transform: translateY(-3px) scale(1.05);
-      box-shadow: 0 0 20px rgba(111, 124, 255, 0.35);
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(111,124,255,0.35);
       color: var(--accent);
       border-color: var(--accent);
     }
 
-    /* floating light streak */
-    .streak {
-      position: absolute;
-      width: 400px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      top: 30%;
-      left: -40%;
-      opacity: 0.4;
-      animation: streakMove 8s linear infinite;
-    }
-
-    @keyframes streakMove {
-      to {
-        left: 120%;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .brand {
-        letter-spacing: 0.1em;
-      }
-
-      .coming {
-        letter-spacing: 0.18em;
-      }
-    }
-
-    /* Device tilt effect for brand text */
-    .brand {
-      transition: transform 0.15s ease-out;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .brand {
-        transform: none !important;
-      }
-    }
-
-    .coming {
-      letter-spacing: 0.18em;
-    }
-
-    /* Mobile-first tweaks */
+    /* MOBILE SPACING */
     @media (max-width: 480px) {
-      body {
-        align-items: flex-start;
-      }
+      body { align-items: stretch; }
 
       .hero {
-        padding: 3rem 1.25rem 2.5rem;
-      }
-
-      .subtext {
-        margin-top: 0.75rem;
-        line-height: 1.5;
-      }
-
-      .coming {
-        margin: 2.25rem auto 1rem;
-        padding: 0.85rem 1.25rem;
-        border-radius: 16px;
-      }
-
-      .tagline {
-        font-size: 1rem;
-      }
-
-      .socials {
-        gap: 0.75rem;
-        flex-wrap: wrap;
-      }
-
-      .socials a {
-        width: 38px;
-        height: 38px;
-        font-size: 0.9rem;
-      }
-
-      .streak {
-        display: none;
-        /* reduce visual noise & save battery on mobile */
+        padding: 5.5rem 1.25rem 2.5rem;
       }
     }
 
-    /* Small tablets */
-    @media (min-width: 481px) and (max-width: 768px) {
-      .hero {
-        padding: 3.5rem 2rem;
-      }
-
-      .coming {
-        border-radius: 999px;
+    /* REDUCED MOTION SAFETY */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
       }
     }
-    </style>
-    </head>
-    <body>
-      <div class="streak"></div>
-      <main class="hero">
-        <h1 class="brand">Poster Town</h1>
-        <p class="subtext">Metal Posters for Anime, Marvel,Cars & More</p>
+  </style>
+</head>
+
+<body>
+  <main class="hero">
+    <h1 class="brand">Poster Town</h1>
+    <p class="subtext">Metal Posters for Anime, Marvel, Cars & More</p>
     <div class="coming">COMING&nbsp;SOON</div>
     <p class="tagline">Upgrade Your Walls.</p>
-    <!-- Optional social placeholders -->
-     <div class="socials">
-      <a href="https://www.instagram.com/metalpostertown/" aria-label="Instagram">IG</a>
-      <a href="https://www.facebook.com/profile.php?id=61566400029644" aria-label="Facebook">F</a>
-      <a href="mailto:official@metalpostertown.in" aria-label="Email">@</a>
-      </div>
-      </main>
-    <script> // Safe device-tilt effect for Poster Town text
-    const brand=document.querySelector('.brand');
+
+    <div class="socials">
+      <a href="https://www.instagram.com/metalpostertown/">IG</a>
+      <a href="https://www.facebook.com/profile.php?id=61566400029644">F</a>
+      <a href="mailto:official@metalpostertown.in">@</a>
+    </div>
+  </main>
+
+  <script>
+    const brand = document.querySelector('.brand');
 
     function applyTilt(x, y) {
-      if ( !brand) return;
-      const maxTilt=8;
-      const tiltX=Math.max(Math.min(x, maxTilt), -maxTilt);
-      const tiltY=Math.max(Math.min(y, maxTilt), -maxTilt);
-
-      brand.style.transform=`rotateY($ {
-          tiltX
-        }
-
-        deg) rotateX($ {
-          -tiltY
-        }
-
-        deg)`;
+      if (!brand) return;
+      const max = 8;
+      brand.style.transform =
+        `rotateY(${Math.max(-max, Math.min(max, x))}deg)
+         rotateX(${Math.max(-max, Math.min(max, -y))}deg)`;
     }
 
-    // Mobile: Device orientation (with permission handling for iOS)
-    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission==='function') {
-      document.body.addEventListener('click', ()=> {
-          DeviceOrientationEvent.requestPermission() .then(response=> {
-              if (response==='granted') {
-                window.addEventListener('deviceorientation', (event)=> {
-                    applyTilt(event.gamma || 0, event.beta || 0);
-                  });
-              }
-
-            }) .catch(()=> {});
-        }
-
-        , {
-        once: true
+    if (window.DeviceOrientationEvent) {
+      window.addEventListener('deviceorientation', e => {
+        applyTilt(e.gamma || 0, e.beta || 0);
       });
     }
 
-    // Mobile (Android) & others
-    else if (window.DeviceOrientationEvent) {
-      window.addEventListener('deviceorientation', (event)=> {
-          applyTilt(event.gamma || 0, event.beta || 0);
-        });
-    }
-
-    // Desktop fallback: mouse movement
-    document.addEventListener('mousemove', (e)=> {
-        const x=(e.clientX / window.innerWidth - 0.5) * 10;
-        const y=(e.clientY / window.innerHeight - 0.5) * 10;
-        applyTilt(x, y);
-      });
-    </script></body></html>
+    document.addEventListener('mousemove', e => {
+      applyTilt(
+        (e.clientX / window.innerWidth - 0.5) * 10,
+        (e.clientY / window.innerHeight - 0.5) * 10
+      );
+    });
+  </script>
+</body>
+</html>
